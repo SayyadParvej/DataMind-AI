@@ -1,0 +1,10 @@
+# DataMind AI development dependencies
+
+# Include production dependencies
+-r requirements.txt
+
+# HTTP and API verification
+httpx==0.29.0
+
+# Dependency vulnerability auditing
+pip-audit==2.10.1

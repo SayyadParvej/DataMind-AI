@@ -1,0 +1,77 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  font-family: var(--dm-font-family);
+  font-size: var(--dm-font-base);
+  line-height: 1.5;
+
+  color: var(--dm-text-primary);
+  background: var(--dm-background);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+::selection {
+  color: var(--dm-text-primary);
+  background: #DCE7F2;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Dashboard upload action. Keep its label and SVG visible in all link states. */
+[data-dm-dashboard-upload],
+[data-dm-dashboard-upload]:visited,
+[data-dm-dashboard-upload] :is(span, svg) {
+  color: #fff;
+}
+
+[data-dm-dashboard-upload] {
+  background-color: #245584;
+}
+
+[data-dm-dashboard-upload]:hover {
+  background-color: #193f65;
+}
+
+[data-dm-dashboard-upload]:focus-visible {
+  outline: 3px solid #245584;
+  outline-offset: 3px;
+}

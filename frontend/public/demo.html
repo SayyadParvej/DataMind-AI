@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>DataMind AI · Sales demo</title>
+<link rel="icon" href="data:,">
+<style>
+:root{font:15px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#192f4e;background:#f5f8fc;--blue:#245995;--line:#dfe6f0;--muted:#576a83;--teal:#087a71}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body{min-width:300px;font-variant-numeric:tabular-nums}
+button,a,select{font:inherit;color:inherit;cursor:pointer}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+a{text-decoration:none}a:hover{text-decoration:underline}
+button,select{background:white;border:1px solid #cbd7e6;border-radius:8px;font-size:14px;font-weight:600;padding:9px 14px}
+button:hover,select:hover{background:#f0f6fc}
+:focus-visible{outline:3px solid #3974bb;outline-offset:3px}
+svg{flex-shrink:0;vertical-align:middle}
+.wrap{width:min(1140px,93%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.between{justify-content:space-between}
+header .wrap{min-height:74px;padding:13px 0}
+.brand{font-size:21px;font-weight:730;letter-spacing:-.65px;gap:10px}
+.brand b{color:var(--blue)}
+.tag{font-size:12px;font-weight:650;letter-spacing:.15px;color:#245387;background:#edf4ff;padding:5px 10px;border-radius:6px}
+header a{font-size:14px;color:var(--blue);font-weight:600}
+main.wrap{padding:30px 0}
+h1{font-size:clamp(26px,4vw,34px);letter-spacing:-1.1px;line-height:1.25}
+h2{font-size:17px;letter-spacing:-.25px}
+h3{font-size:15px;line-height:1.42}
+p,.muted{color:var(--muted);font-size:14px}
+.subtitle{margin-top:6px}
+.actions{gap:10px}
+.primary{background:#214e83;color:white;border-color:#214e83}
+.primary:hover{background:#183c68}
+nav{margin-top:22px;border-bottom:1px solid #d6dfeb;gap:24px!important}
+nav button{padding:12px 1px;border:0;border-bottom:3px solid transparent;color:var(--muted);background:none;border-radius:0}
+nav button[aria-pressed=true]{color:var(--blue);border-bottom-color:var(--blue)}
+.panel,.stat{border:1px solid var(--line);background:white;border-radius:13px;padding:21px;box-shadow:0 2px 4px #102c4a03;min-width:0}
+.grid{display:grid;gap:16px;margin-top:18px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:18px 20px}
+.label{font-size:13px;color:#51627c;font-weight:600;display:flex;align-items:center;gap:9px}
+.stat strong{display:block;letter-spacing:-.85px;font-size:29px;margin:6px 0 0}
+.stat small{font-size:12px;color:var(--muted)}
+.stat i{width:9px;height:9px;border-radius:3px;background:#3872b5}
+.stat:nth-child(even) i{background:var(--teal)}
+.charts{grid-template-columns:1.5fr 1fr}
+.segment{background:#f1f5fa;border-radius:7px;padding:3px;gap:2px}
+.segment button{border:1px solid transparent;font-size:12px;border-radius:5px;padding:5px 11px;background:none;color:var(--muted)}
+.segment button[aria-pressed=true]{background:white;border-color:var(--line);color:var(--blue);box-shadow:0 1px 3px #1a385012}
+#monthly{margin-top:10px}
+#monthly svg{width:100%;height:auto;display:block}
+#monthly text{font:13px Inter,"Segoe UI",sans-serif;fill:#5c7089}
+#monthly .value{fill:#1b3b63;font-weight:650;font-size:15px}
+.bars{margin:23px 0 14px;display:grid;gap:19px}
+.track{border-radius:5px;height:11px;background:#eff3f8;overflow:hidden;margin-top:7px}
+.track span{display:block;height:100%;border-radius:5px}
+.bars .row{font-size:14px;font-weight:600;gap:6px}
+.bars small{font-size:12px;font-weight:400;color:var(--muted)}
+.insights{grid-template-columns:1fr 1fr;margin-top:14px;gap:20px}
+.insights article{padding-left:15px;border-left:3px solid #82a9dc}
+.insights article+article{border-color:#57b5ac}
+.insights p{margin-top:6px}
+.block{margin-top:18px}
+.note{background:#eff6ff;padding:14px 16px;border-radius:8px;color:#294f7b;font-size:14px;margin:18px 0}
+#quality button{margin-top:17px}
+.tablebox{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;white-space:nowrap}
+th,td{padding:11px 14px;border-bottom:1px solid #e8edf3}
+th{color:#49607c;background:#f4f7fb;font-weight:600}
+td:nth-child(n+4),th:nth-child(n+4){text-align:right}
+tr.duplicate{background:#fff6e1}
+footer{font-size:12px;color:var(--muted);padding-top:22px}
+[hidden]{display:none!important}
+@media(max-width:830px){.stats{grid-template-columns:1fr 1fr}.charts,.insights{grid-template-columns:1fr}.wrap{width:92%}main.wrap{padding:22px 0}.grid{gap:12px}.stat,.panel{padding:16px}.stat strong{font-size:25px}}
+@media(max-width:535px){.tag{font-size:11px;padding:3px 6px}.brand{font-size:18px;gap:6px}.brand svg{width:30px}.row{gap:10px}header .wrap{min-height:64px}header a{font-size:12px}.stats{gap:9px}.stat{padding:12px}.stat strong{font-size:23px}.stat small{font-size:11px}nav{gap:17px!important}nav button{font-size:13px}.actions{gap:7px}button,select{padding:9px 10px;font-size:13px}.panel h2{font-size:16px}#monthly .value{font-size:19px}#monthly text{font-size:18px}.label{gap:5px;font-size:12px}.charts .row{gap:5px}.segment button{padding:4px 7px}}
+@media print{body{background:#fff}.wrap{width:100%}nav,button,.actions,.segment,header a,footer a{display:none!important}.grid{gap:10px}.stats{grid-template-columns:repeat(4,1fr)}.charts{grid-template-columns:1.4fr 1fr}.panel,.stat{break-inside:avoid;padding:12px}*{print-color-adjust:exact}.tablebox{overflow:visible}}
+</style>
+</head>
+<body>
+<header><div class="wrap row between">
+<div class="row"><div class="row brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#23538a"/><path d="M10 25v-6m8 6V14m8 11V9" stroke="white" stroke-width="4.4" stroke-linecap="round"/></svg><span>DataMind <b>AI</b></span></div><span class="tag">Read-only demo</span></div>
+<a id="back" href="./">Exit demo <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap">
+<div class="row between">
+<div><h1>Sales dashboard</h1><p class="subtitle" id="caption"></p></div>
+<div class="row actions">
+<select id="region" aria-label="Filter by region"><option value="All">All regions</option><option>East</option><option>West</option></select>
+<button class="primary" id="print"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11M6 9l4 4 4-4M3 13v4h14v-4"/></svg>Print / Save PDF</button>
+</div></div>
+<nav class="row" aria-label="Demo views">
+<button data-view="overview" aria-pressed="true">Overview</button><button data-view="quality" aria-pressed="false">Data quality</button><button data-view="rows" aria-pressed="false">Sample data</button>
+</nav>
+<div id="banner" class="note" hidden></div>
+<div id="stats" class="grid stats" aria-live="polite"></div>
+<section id="overview">
+<div class="grid charts">
+<figure class="panel"><div class="row between"><h2 id="chartTitle">Monthly sales</h2><div class="row segment" aria-label="Chart metric" role="group"><button data-metric="3" aria-pressed="true">Sales</button><button data-metric="4" aria-pressed="false">Profit</button></div></div>
+<div id="monthly"></div></figure>
+<figure class="panel"><h2 id="barTitle">Sales by product</h2><div id="bars" class="bars"></div><p id="share"></p></figure>
+</div>
+<div class="panel block"><div class="row between"><h2>Sample insights</h2><button id="inspect">Review data quality →</button></div><div class="grid insights" id="insights"></div></div>
+</section>
+<section id="quality" class="panel block" hidden><h2>Data quality</h2><div id="checks"></div><button id="clean" class="primary">Preview without duplicate</button> <button id="showRows">View rows</button></section>
+<section id="rows" class="panel block" hidden><div class="row between"><h2 id="rowTitle">Sample transactions</h2><button id="csv">Download sample CSV</button></div>
+<div class="tablebox" tabindex="0" aria-label="Sample transactions"><table><thead><tr><th>Date</th><th>Product</th><th>Region</th><th>Sales</th><th>Profit</th><th>Quantity</th></tr></thead><tbody id="body"></tbody></table></div>
+</section>
+<footer class="row between"><span>Simulated transactions · Insights calculated in your browser · No live AI calls</span><button id="reset">Reset demo</button></footer>
+<noscript>Enable JavaScript to explore the sample data.</noscript>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const all = Array.from({length:24}, (_,i)=>[
+  "2025-0"+(1+Math.floor(i/6))+"-0"+(1+i%6),
+  ["Laptop","Tablet","Phone"][i%3], ["East","West"][i%2],
+  100+10*(i%9), 12+i%7, 1+i%4
+]);
+all.push([...all[0]]);
+const n = x=>x.toLocaleString("en-US");
+const pct = x=>(x*100).toFixed(2)+"%";
+const sum = (rows,i)=>rows.reduce((a,r)=>a+r[i],0);
+const duplicate = (r,i,rows)=>rows.findIndex(x=>x.join("|")===r.join("|"))!==i;
+const months = ["Jan","Feb","Mar","Apr"];
+let metric=3, clean=false, view="overview";
+function sample() {
+ const region=el("region").value;
+ const raw=all.filter(r=>region==="All"||r[2]===region);
+ return {raw, rows:clean ? raw.filter((r,i,a)=>!duplicate(r,i,a)) : raw};
+}
+function stat(label,value,sub){
+ return '<div class="stat"><div class="label"><i></i>'+label+'</div><strong>'+value+'</strong><small>'+sub+'</small></div>';
+}
+function chart(series){
+ const max=Math.max(...series);
+ const step=Math.max(1,Math.ceil(max/4/10)*10);
+ const y=v=>192-v/(step*4)*152;
+ const points=series.map((v,i)=>[70+i*150,y(v)]);
+ const path=points.map(([x,h])=>x+','+h).join(' L');
+ let svg='<svg viewBox="0 0 580 230" role="img" aria-label="'+months.map((m,i)=>m+' '+series[i]).join(', ')+'"><defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3978c4" stop-opacity=".26"/><stop offset="1" stop-color="#3978c4" stop-opacity=".025"/></linearGradient></defs>';
+ for(let j=0;j<=4;j++){
+  const h=y(step*j);
+  svg+='<path stroke="#e1e8f1" d="M54 '+h+'H557"/><text x="44" y="'+(h+5)+'" text-anchor="end">'+n(step*j)+'</text>';
+ }
+ svg+='<path d="M'+path+' V192 H70Z" fill="url(#wash)"/><path d="M'+path+'" fill="none" stroke="#2d66a8" stroke-width="3.5" stroke-linejoin="round"/>';
+ points.forEach(([x,h],i)=>{
+  svg+='<circle cx="'+x+'" cy="'+h+'" r="5.5" stroke="#2d66a8" stroke-width="3" fill="#fff"/><text class="value" text-anchor="middle" x="'+x+'" y="'+(h-15)+'">'+n(series[i])+'</text><text x="'+x+'" y="219" text-anchor="middle">'+months[i]+'</text>';
+ });
+ return svg+'</svg>';
+}
+function render(){
+ const {rows,raw}=sample();
+ const region=el("region").value, scope=region==="All"?"All regions":region;
+ const sales=sum(rows,3), profit=sum(rows,4), qty=sum(rows,5), dups=raw.filter(duplicate);
+ const label=metric===3?"Sales":"Profit", total=sum(rows,metric);
+ const series=months.map((_,m)=>sum(rows.filter(r=>Number(r[0].slice(5,7))===m+1),metric));
+ const products=["Laptop","Phone","Tablet"].map(p=>[p,sum(rows.filter(r=>r[1]===p),metric)]).sort((a,b)=>b[1]-a[1]);
+ const peak=Math.max(...series), [leader,amount]=products[0];
+ const best=months.filter((_,i)=>series[i]===peak).join(" and ");
+ el("caption").textContent="Jan – Apr 2025  ·  "+scope+"  ·  "+rows.length+" sample rows";
+ el("stats").innerHTML=stat("Total sales",n(sales),"Across "+rows.length+" rows")+stat("Total profit",n(profit),"From sample sales")+stat("Profit margin",pct(profit/sales),"Profit ÷ sales")+stat("Units sold",n(qty),"Across 3 products");
+ el("banner").hidden=!clean;
+ el("banner").textContent="Previewing the data without the duplicate. Reset the demo to restore all rows.";
+ el("monthly").innerHTML=chart(series);
+ el("chartTitle").textContent="Monthly "+label.toLowerCase();
+ el("barTitle").textContent=label+" by product";
+ el("bars").innerHTML=products.map(([p,v],i)=>'<div><div class="row between"><span>'+p+'</span><span>'+n(v)+' <small> · '+pct(v/total)+'</small></span></div><div class="track"><span style="background:'+["#315f99","#11827a","#7b93b9"][i]+';width:'+(100*v/total)+'%"></span></div></div>').join("");
+ el("share").textContent="Percentages show each product’s share of "+label.toLowerCase()+".";
+ const insight=dups.length&&!clean ? 'One repeated row contributes '+sum(dups,3)+' in sales and '+sum(dups,4)+' in profit. Check the transaction before removing it.' : 'The current selection has no exact duplicates. '+leader+' contributes '+pct(amount/total)+' of '+label.toLowerCase()+'.';
+ el("insights").innerHTML='<article><h3>'+best+' · highest '+label.toLowerCase()+'</h3><p>'+label+' reached '+n(peak)+' in '+best+', with '+n(total)+' across the four months.</p></article><article><h3>'+(dups.length&&!clean?'One row needs review':'Product mix')+'</h3><p>'+insight+'</p></article>';
+ el("checks").innerHTML='<div class="note">'+(dups.length?'The East region contains one repeated Laptop transaction on January 1. Removing it changes sales from '+n(sum(raw,3))+' to '+n(sum(raw,3)-sum(dups,3))+'.':'No duplicate rows in this region.')+'</div><p>'+rows.length+' rows · 6 columns · '+rows.filter(duplicate).length+' duplicate rows · '+rows.flat().filter(x=>x==null||x==="").length+' missing values</p>';
+ el("clean").hidden=!dups.length;
+ el("clean").textContent=clean?"Restore duplicate":"Preview without duplicate";
+ el("rowTitle").textContent="Sample transactions ("+rows.length+")";
+ el("body").innerHTML=rows.map((r,i)=>'<tr'+(duplicate(r,i,rows)?' class="duplicate" title="Repeated row"':'')+'>'+r.map((v,j)=>'<td>'+(j===0&&duplicate(r,i,rows)?v+' · Duplicate':v)+'</td>').join("")+'</tr>').join("");
+ for(const b of document.querySelectorAll("[data-metric]")) b.setAttribute("aria-pressed",Number(b.dataset.metric)===metric);
+ for(const b of document.querySelectorAll("[data-view]")){
+   el(b.dataset.view).hidden=b.dataset.view!==view;
+   b.setAttribute("aria-pressed",b.dataset.view===view);
+ }
+}
+function show(v){view=v;render()}
+for(const b of document.querySelectorAll("[data-view]")) b.onclick=()=>show(b.dataset.view);
+for(const b of document.querySelectorAll("[data-metric]")) b.onclick=()=>{metric=Number(b.dataset.metric);render()};
+el("inspect").onclick=()=>show("quality");
+el("showRows").onclick=()=>show("rows");
+el("clean").onclick=()=>{clean=!clean;render()};
+el("region").onchange=()=>{clean=false;render()};
+el("reset").onclick=()=>{clean=false;metric=3;el("region").value="All";show("overview")};
+el("print").onclick=()=>window.print();
+el("csv").onclick=()=>{
+ const data=["Date,Product,Region,Sales,Profit,Quantity",...sample().rows.map(r=>r.join(","))].join("\r\n");
+ const url=URL.createObjectURL(new Blob([data],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a"); a.href=url;a.download="datamind-demo.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+if(location.protocol==="file:") el("back").hidden=true;
+render();
+</script>
+</body>
+</html>

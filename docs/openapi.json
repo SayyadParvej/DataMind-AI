@@ -1,0 +1,1455 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DataMind AI",
+    "description": "AI-Powered Automated Data Analyst",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/auth/status": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Authentication Status",
+        "description": "Tell the frontend whether authentication is required.",
+        "operationId": "authentication_status_api_v1_auth_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Login",
+        "description": "Authenticate the workspace and issue an access token.",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/session": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Validate Session",
+        "description": "Validate the current workspace session.",
+        "operationId": "validate_session_api_v1_auth_session_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/upload": {
+      "post": {
+        "tags": [
+          "Dataset Management"
+        ],
+        "summary": "Upload Dataset",
+        "operationId": "upload_dataset_api_v1_datasets_upload_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_dataset_api_v1_datasets_upload_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets": {
+      "get": {
+        "tags": [
+          "Dataset Management"
+        ],
+        "summary": "Get All Datasets",
+        "description": "List all uploaded datasets.",
+        "operationId": "get_all_datasets_api_v1_datasets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{dataset_id}": {
+      "get": {
+        "tags": [
+          "Dataset Management"
+        ],
+        "summary": "Get Dataset Details",
+        "description": "Get metadata and profile without loading the full dataset.",
+        "operationId": "get_dataset_details_api_v1_datasets__dataset_id__get",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Dataset Management"
+        ],
+        "summary": "Remove Dataset",
+        "description": "Delete a dataset and its metadata.",
+        "operationId": "remove_dataset_api_v1_datasets__dataset_id__delete",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{dataset_id}/analysis": {
+      "get": {
+        "tags": [
+          "Dataset Analysis"
+        ],
+        "summary": "Get Dataset Analysis",
+        "description": "Analyze a stored dataset using DuckDB and cached metadata.",
+        "operationId": "get_dataset_analysis_api_v1_datasets__dataset_id__analysis_get",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{dataset_id}/visualizations/recommendations": {
+      "get": {
+        "tags": [
+          "Data Visualization"
+        ],
+        "summary": "Get Visualization Recommendations",
+        "description": "Generate chart recommendations using cached classifications.",
+        "operationId": "get_visualization_recommendations_api_v1_datasets__dataset_id__visualizations_recommendations_get",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{dataset_id}/visualizations/charts": {
+      "get": {
+        "tags": [
+          "Data Visualization"
+        ],
+        "summary": "Get Generated Charts",
+        "description": "Return cached charts or generate and cache them.",
+        "operationId": "get_generated_charts_api_v1_datasets__dataset_id__visualizations_charts_get",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{dataset_id}/insights": {
+      "post": {
+        "tags": [
+          "AI Insights"
+        ],
+        "summary": "Generate Insights",
+        "description": "Generate AI-powered insights without loading the full dataset.",
+        "operationId": "generate_insights_api_v1_datasets__dataset_id__insights_post",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{dataset_id}/chat": {
+      "post": {
+        "tags": [
+          "Data Chat"
+        ],
+        "summary": "Chat With Dataset",
+        "description": "Answer dataset questions using DuckDB and Gemini.",
+        "operationId": "chat_with_dataset_api_v1_datasets__dataset_id__chat_post",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{dataset_id}/quality": {
+      "get": {
+        "tags": [
+          "Data Quality"
+        ],
+        "summary": "Get Dataset Quality",
+        "description": "Generate a data quality report for a stored dataset.",
+        "operationId": "get_dataset_quality_api_v1_datasets__dataset_id__quality_get",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{dataset_id}/cleaning/preview": {
+      "post": {
+        "tags": [
+          "Data Cleaning"
+        ],
+        "summary": "Preview Dataset Cleaning",
+        "description": "Preview cleaning operations without changing the dataset.",
+        "operationId": "preview_dataset_cleaning_api_v1_datasets__dataset_id__cleaning_preview_post",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CleaningRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{dataset_id}/cleaning/apply": {
+      "post": {
+        "tags": [
+          "Data Cleaning"
+        ],
+        "summary": "Apply Dataset Cleaning",
+        "description": "Create a separate dataset containing cleaned data.",
+        "operationId": "apply_dataset_cleaning_api_v1_datasets__dataset_id__cleaning_apply_post",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CleaningRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{dataset_id}/transformations/preview": {
+      "post": {
+        "tags": [
+          "Data Transformations"
+        ],
+        "summary": "Preview Transformations",
+        "operationId": "preview_transformations_api_v1_datasets__dataset_id__transformations_preview_post",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransformationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{dataset_id}/transformations/apply": {
+      "post": {
+        "tags": [
+          "Data Transformations"
+        ],
+        "summary": "Apply Transformations",
+        "operationId": "apply_transformations_api_v1_datasets__dataset_id__transformations_apply_post",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransformationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{dataset_id}/reports": {
+      "post": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Generate Report",
+        "description": "Generate and store a PDF or Excel analysis report.",
+        "operationId": "generate_report_api_v1_datasets__dataset_id__reports_post",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportGenerationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Get Report History",
+        "description": "Return report history for a dataset.",
+        "operationId": "get_report_history_api_v1_datasets__dataset_id__reports_get",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{dataset_id}/reports/{report_id}/download": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Download Report",
+        "description": "Download a previously generated report.",
+        "operationId": "download_report_api_v1_datasets__dataset_id__reports__report_id__download_get",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          },
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Report Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{dataset_id}/reports/{report_id}": {
+      "delete": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Delete Report",
+        "description": "Delete a generated report.",
+        "operationId": "delete_report_api_v1_datasets__dataset_id__reports__report_id__delete",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          },
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Report Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/live": {
+      "get": {
+        "summary": "Liveness Check",
+        "description": "Confirm that the application process is running.",
+        "operationId": "liveness_check_health_live_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health Check",
+        "description": "Check API, DuckDB, and persistent storage availability.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Home",
+        "operationId": "home__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Body_upload_dataset_api_v1_datasets_upload_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_dataset_api_v1_datasets_upload_post"
+      },
+      "ChatRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Question",
+            "description": "Question about the uploaded dataset."
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "ChatRequest"
+      },
+      "CleaningRequest": {
+        "properties": {
+          "remove_duplicates": {
+            "type": "boolean",
+            "title": "Remove Duplicates",
+            "default": false
+          },
+          "remove_missing_rows": {
+            "type": "boolean",
+            "title": "Remove Missing Rows",
+            "default": false
+          },
+          "missing_values": {
+            "items": {
+              "$ref": "#/components/schemas/MissingValueRule"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Missing Values"
+          },
+          "outlier_rules": {
+            "items": {
+              "$ref": "#/components/schemas/OutlierRule"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Outlier Rules"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CleaningRequest",
+        "description": "Validated cleaning operations for a dataset."
+      },
+      "DateExtractionRule": {
+        "properties": {
+          "source_column": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Source Column"
+          },
+          "new_column": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "New Column"
+          },
+          "part": {
+            "type": "string",
+            "enum": [
+              "year",
+              "quarter",
+              "month",
+              "month_name",
+              "day",
+              "day_name"
+            ],
+            "title": "Part"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_column",
+          "new_column",
+          "part"
+        ],
+        "title": "DateExtractionRule"
+      },
+      "DerivedColumnRule": {
+        "properties": {
+          "new_column": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "New Column"
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "add",
+              "subtract",
+              "multiply",
+              "divide",
+              "concat",
+              "constant"
+            ],
+            "title": "Operation"
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Columns"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "separator": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Separator",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "new_column",
+          "operation"
+        ],
+        "title": "DerivedColumnRule"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LoginRequest": {
+        "properties": {
+          "password": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "password"
+        ],
+        "title": "LoginRequest",
+        "description": "Workspace login credentials."
+      },
+      "MissingValueRule": {
+        "properties": {
+          "column": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Column"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "mean",
+              "median",
+              "mode",
+              "constant"
+            ],
+            "title": "Strategy"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "column",
+          "strategy"
+        ],
+        "title": "MissingValueRule",
+        "description": "Configuration for handling missing values in one column."
+      },
+      "OutlierRule": {
+        "properties": {
+          "column": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Column"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "remove",
+              "cap"
+            ],
+            "title": "Action"
+          },
+          "method": {
+            "type": "string",
+            "const": "iqr",
+            "title": "Method",
+            "default": "iqr"
+          },
+          "multiplier": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": 0.1,
+            "title": "Multiplier",
+            "default": 1.5
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "column",
+          "action"
+        ],
+        "title": "OutlierRule",
+        "description": "Configuration for handling numerical outliers."
+      },
+      "RenameColumnRule": {
+        "properties": {
+          "old_name": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Old Name"
+          },
+          "new_name": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "New Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "old_name",
+          "new_name"
+        ],
+        "title": "RenameColumnRule"
+      },
+      "ReportGenerationRequest": {
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": [
+              "pdf",
+              "xlsx"
+            ],
+            "title": "Format",
+            "default": "pdf"
+          },
+          "include_ai_insights": {
+            "type": "boolean",
+            "title": "Include Ai Insights",
+            "default": true
+          },
+          "include_recommendations": {
+            "type": "boolean",
+            "title": "Include Recommendations",
+            "default": true
+          },
+          "include_data_quality": {
+            "type": "boolean",
+            "title": "Include Data Quality",
+            "default": true
+          },
+          "include_statistics": {
+            "type": "boolean",
+            "title": "Include Statistics",
+            "default": true
+          },
+          "include_business_metrics": {
+            "type": "boolean",
+            "title": "Include Business Metrics",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ReportGenerationRequest",
+        "description": "Configuration for generating a dataset report."
+      },
+      "TextTransformationRule": {
+        "properties": {
+          "column": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Column"
+          },
+          "operations": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "trim",
+                "lowercase",
+                "uppercase",
+                "collapse_whitespace",
+                "remove_extra_spaces",
+                "null_if_empty"
+              ]
+            },
+            "type": "array",
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Operations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "column",
+          "operations"
+        ],
+        "title": "TextTransformationRule"
+      },
+      "TransformationRequest": {
+        "properties": {
+          "type_conversions": {
+            "items": {
+              "$ref": "#/components/schemas/TypeConversionRule"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Type Conversions"
+          },
+          "text_transformations": {
+            "items": {
+              "$ref": "#/components/schemas/TextTransformationRule"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Text Transformations"
+          },
+          "date_extractions": {
+            "items": {
+              "$ref": "#/components/schemas/DateExtractionRule"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Date Extractions"
+          },
+          "rename_columns": {
+            "items": {
+              "$ref": "#/components/schemas/RenameColumnRule"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Rename Columns"
+          },
+          "drop_columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Drop Columns"
+          },
+          "column_order": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Column Order"
+          },
+          "derived_columns": {
+            "items": {
+              "$ref": "#/components/schemas/DerivedColumnRule"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Derived Columns"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "TransformationRequest"
+      },
+      "TypeConversionRule": {
+        "properties": {
+          "column": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Column"
+          },
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "integer",
+              "bigint",
+              "double",
+              "varchar",
+              "boolean",
+              "date",
+              "timestamp"
+            ],
+            "title": "Target Type"
+          },
+          "date_format": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Format"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "column",
+          "target_type"
+        ],
+        "title": "TypeConversionRule"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

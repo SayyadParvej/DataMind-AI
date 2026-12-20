@@ -1,0 +1,28 @@
+# DataMind AI v1.0.0
+# Python 3.12
+
+# FastAPI backend
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.34
+
+# Data processing and analytics
+pandas==3.1.1
+duckdb==2.0.1
+
+# Excel support
+openpyxl==3.1.5
+
+# Visualization
+plotly==7.1.0
+
+# Gemini AI
+google-genai==3.6.1
+
+# Configuration and validation
+pydantic==2.14.4
+pydantic-settings==2.16.3
+python-dotenv==1.2.4
+
+# PDF report generation
+reportlab==4.4.9

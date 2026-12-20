@@ -1,0 +1,56 @@
+# DataMind AI repository attributes
+
+# Automatically detect text files
+* text=auto
+
+# Python
+*.py text eol=lf
+
+# JavaScript and React
+*.js text eol=lf
+*.jsx text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+
+# Frontend styles and markup
+*.css text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+
+# Configuration
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+
+# Documentation
+*.md text eol=lf
+*.txt text eol=lf
+
+# Environment templates
+.env.example text eol=lf
+.env.production.example text eol=lf
+
+# Linux startup scripts
+*.sh text eol=lf
+
+# Windows startup scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+
+# Binary documents
+*.pdf binary
+*.xlsx binary
+*.zip binary
+
+# Repository configuration
+.gitignore text eol=lf
+.gitattributes text eol=lf

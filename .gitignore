@@ -1,0 +1,258 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.production.example# ============================================================
+# DataMind AI
+# Repository ignore configuration
+# ============================================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Private credentials
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python packaging
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+
+# Python testing and analysis
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# Node.js dependencies
+node_modules/
+
+# Frontend build artifacts
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+frontend/coverage/
+
+# Package manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# DataMind runtime storage
+/backend/storage/
+/backend/logs/
+
+# Local database files
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+*.db
+
+# Generated analytical data
+*.parquet
+*.arrow
+*.feather
+
+# Application logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.swp
+*.swo
+*~
+
+# Local development instructions
+/how_to_activate_bakend_and_frontend.txt
+
+# IDE configuration
+.vscode/
+.idea/
+*.suo
+*.user
+*.code-workspace
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local deployment configuration
+.vercel/
+.netlify/
+
+# Preserve project sample data
+!/sample_data/sales.csv# ============================================================
+# DataMind AI
+# Repository ignore configuration
+# ============================================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Private credentials
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python packaging
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+
+# Python testing and analysis
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# Node.js dependencies
+node_modules/
+
+# Frontend build artifacts
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+frontend/coverage/
+
+# Package manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# DataMind runtime storage
+/backend/storage/
+/backend/logs/
+
+# Local database files
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+*.db
+
+# Generated analytical data
+*.parquet
+*.arrow
+*.feather
+
+# Application logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.swp
+*.swo
+*~
+
+# Local development instructions
+/how_to_activate_bakend_and_frontend.txt
+
+# IDE configuration
+.vscode/
+.idea/
+*.suo
+*.user
+*.code-workspace
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local deployment configuration
+.vercel/
+.netlify/
+
+# Preserve project sample data
+!/sample_data/sales.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+
+# DataMind AI runtime storage
+backend/storage/
+backend/logs/
+*.log
+
+# Temporary files
+*.tmp
+*.temp
