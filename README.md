@@ -553,8 +553,12 @@ origins, appropriate resource limits, and suitable storage.
 
 Version 1.0.0
 
-Core application development is complete. Documentation, repository
-publication, and cloud deployment preparation are in progress.
+The source code, documentation and benchmarks are public.
+The [interactive sales demo](https://sayyadparvej.github.io/DataMind-AI/)
+runs entirely in your browser with 25 simulated transactions.
+
+Run the full application locally to upload your own datasets,
+generate reports and use Gemini-powered insights with your API key.
 
 ---
 
