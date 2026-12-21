@@ -20,13 +20,27 @@ through an integrated web-based workspace.
 
 ## Explore the sales demo
 
-Open `frontend/public/demo.html` in a browser after downloading the project, or
-select **Try demo** on the workspace login page. The demo runs in your browser
-with 25 simulated transactions. It needs no password, backend or Gemini API key.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Explore_DataMind_AI-245584?style=for-the-badge&logo=githubpages&logoColor=white)](https://sayyadparvej.github.io/DataMind-AI/)
 
-Filter sales by region, switch the chart to profit, then open **Data quality**
-and choose **Preview without duplicate** with all regions selected. Sales fall
-from 3,370 to 3,270. Select **Reset demo** to restore the original rows.
+**[Launch the interactive dashboard](https://sayyadparvej.github.io/DataMind-AI/)**
+
+Explore DataMind AI directly in your browser using 25 simulated sales transactions.
+
+- Filter sales and profit by region.
+- Explore interactive monthly trends and product performance.
+- Identify duplicate transactions and preview their removal.
+- Review automatically calculated business insights.
+- Download sample data and save dashboard reports as PDF.
+
+No installation, login or API key is required.
+
+The public demo runs entirely in the browser using sample data.
+The full application includes additional functionality such as dataset
+uploads, Gemini-powered insights, natural language queries, data cleaning,
+transformations and PDF/Excel report generation.
+
+To run the standalone demo locally, open `frontend/public/demo.html`
+in a browser or select **Try demo** on the workspace login page.
 
 ## Overview
 
