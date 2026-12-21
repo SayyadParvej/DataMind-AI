@@ -174,7 +174,18 @@ function render(){
  el("share").textContent="Percentages show each product’s share of "+label.toLowerCase()+".";
  const insight=dups.length&&!clean ? 'One repeated row contributes '+sum(dups,3)+' in sales and '+sum(dups,4)+' in profit. Check the transaction before removing it.' : 'The current selection has no exact duplicates. '+leader+' contributes '+pct(amount/total)+' of '+label.toLowerCase()+'.';
  el("insights").innerHTML='<article><h3>'+best+' · highest '+label.toLowerCase()+'</h3><p>'+label+' reached '+n(peak)+' in '+best+', with '+n(total)+' across the four months.</p></article><article><h3>'+(dups.length&&!clean?'One row needs review':'Product mix')+'</h3><p>'+insight+'</p></article>';
- el("checks").innerHTML='<div class="note">'+(dups.length?'The East region contains one repeated Laptop transaction on January 1. Removing it changes sales from '+n(sum(raw,3))+' to '+n(sum(raw,3)-sum(dups,3))+'.':'No duplicate rows in this region.')+'</div><p>'+rows.length+' rows · 6 columns · '+rows.filter(duplicate).length+' duplicate rows · '+rows.flat().filter(x=>x==null||x==="").length+' missing values</p>';
+ const duplicateCount=rows.filter(duplicate).length;
+ const duplicateLabel=duplicateCount===1?"1 duplicate row":duplicateCount+" duplicate rows";
+ const missingCount=rows.flat().filter(x=>x==null||x==="").length;
+ let qualityNote="No duplicate rows in this region.";
+ if(dups.length){
+   const originalSales=n(sum(raw,3));
+   const cleanSales=n(sum(raw,3)-sum(dups,3));
+   qualityNote=clean
+     ? `This preview excludes the duplicate Laptop transaction from January 1 in the East region. Sales fell from ${originalSales} to ${n(sales)}.`
+     : `The East region contains one repeated Laptop transaction on January 1. Removing it changes sales from ${originalSales} to ${cleanSales}.`;
+ }
+ el("checks").innerHTML=`<div class="note">${qualityNote}</div><p>${rows.length} rows · 6 columns · ${duplicateLabel} · ${missingCount} missing values</p>`;
  el("clean").hidden=!dups.length;
  el("clean").textContent=clean?"Restore duplicate":"Preview without duplicate";
  el("rowTitle").textContent="Sample transactions ("+rows.length+")";
