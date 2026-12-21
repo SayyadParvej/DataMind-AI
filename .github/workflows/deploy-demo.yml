@@ -1,0 +1,63 @@
+name: Publish DataMind AI demo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - frontend/public/demo.html
+      - .github/workflows/deploy-demo.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: datamind-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: frontend/public/demo.html
+          sparse-checkout-cone-mode: false
+      - name: Prepare the standalone sales dashboard
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          source = Path("frontend/public/demo.html")
+          if source.is_symlink() or not source.is_file():
+              raise SystemExit("Expected the standalone demo file.")
+          page = source.read_text(encoding="utf-8")
+          if "connect-src 'none'" not in page:
+              raise SystemExit("Review the demo network policy before publishing.")
+          link = '<a id="back" href="./">Exit demo'
+          if page.count(link) != 1:
+              raise SystemExit("Review the demo exit link before publishing.")
+          page = page.replace(link, '<a id="back" href="https://github.com/SayyadParvej/DataMind-AI">View on GitHub')
+          out = Path("demo-site")
+          out.mkdir()
+          (out / "index.html").write_text(page, encoding="utf-8")
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: demo-site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
